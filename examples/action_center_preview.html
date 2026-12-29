@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrum decyzji — Indavio</title>
+<style>
+:root {
+  --ink: #171715;
+  --paper: #F6F3EB;
+  --card-bg: #FFFFFF;
+  --blue: #2348FF;
+  --pink: #FF5DA8;
+  --border-subtle: #E2DDD3;
+  --muted: #6B685F;
+  --blocked-bg: #FFF5F7;
+  --blocked-border: #FF5DA8;
+  --waiting-bg: #F4F6FB;
+  --review-bg: #EDF1FF;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 16px 64px 16px;
+}
+
+header.app-header {
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.synthetic-pill {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.title-row {
+  margin-top: 12px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.03em;
+}
+
+.snapshot-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.readonly-banner {
+  background-color: #F0EDE4;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+.state-group {
+  margin-bottom: 40px;
+}
+
+.state-group-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.count-bubble {
+  font-size: 13px;
+  background: var(--ink);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #F0ECE4;
+  padding-bottom: 12px;
+}
+
+.entity-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.company-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.company-domain {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contact-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.unknown-marker {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.badge-review { background-color: var(--review-bg); color: var(--blue); border: 1px solid #C7D4FF; }
+.badge-blocked { background-color: var(--blocked-bg); color: #8B174C; border: 1px solid #FFBCD9; }
+.badge-waiting { background-color: var(--waiting-bg); color: var(--ink); border: 1px solid #CCD5EC; }
+.badge-category { background-color: #F2EFE8; color: var(--ink); border: 1px solid #E2DED5; }
+
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.reason-box {
+  margin-bottom: 16px;
+}
+
+.block-box {
+  background-color: var(--blocked-bg);
+  border-left: 4px solid var(--blocked-border);
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 18px;
+}
+
+.block-box .section-label {
+  color: #8B174C;
+}
+
+.message-preview {
+  background-color: #FAFAF7;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.message-headers {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #EBE7DD;
+}
+
+.message-header-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.message-body {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sources-box {
+  margin-bottom: 16px;
+}
+
+.source-item {
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #EDE8DE;
+}
+
+.source-item:last-child {
+  border-bottom: none;
+}
+
+.source-ref {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  background-color: #EFECE3;
+  padding: 2px 6px;
+  border-radius: 3px;
+  word-break: break-all;
+}
+
+.source-note {
+  margin-top: 2px;
+  color: var(--ink);
+}
+
+details.audit-box {
+  border-top: 1px solid #F0ECE4;
+  padding-top: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+details.audit-box summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+details.audit-box summary:hover {
+  color: var(--ink);
+}
+
+.audit-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.audit-label {
+  color: var(--muted);
+}
+
+.audit-value {
+  word-break: break-all;
+}
+
+.preserve-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 20px;
+  background: var(--card-bg);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 8px;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.entity-info, .card-header > *, .badges { min-width: 0; max-width: 100%; }
+.company-title, .company-domain, .contact-name, .message-headers > span {
+  overflow-wrap: anywhere;
+}
+.company-title { margin: 0; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.snapshot-meta { overflow-wrap: anywhere; }
+details.audit-box summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+@media (max-width: 480px) {
+  .card { padding: 16px; }
+  .message-preview { padding: 12px; }
+  .audit-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="app-header">
+<div class="brand-row">
+<div class="brand-name">INDAVIO</div>
+<div class="synthetic-pill">Dane testowe — demo</div>
+</div>
+<div class="title-row">
+<h1>Centrum decyzji</h1>
+<div class="snapshot-meta">Stan na: <time datetime="2026-10-28T16:00:00+00:00">2026-10-28T16:00:00+00:00</time></div>
+</div>
+</header>
+<div class="readonly-banner">
+<strong>Podgląd do odczytu.</strong> Możesz przejrzeć wiadomości i blokady. Podejmowanie decyzji w tym widoku nie jest jeszcze dostępne.
+</div>
+<section class="stats-grid" aria-label="Podsumowanie statusów">
+<div class="stat-card">
+<div class="stat-label">Do przejrzenia</div>
+<div class="stat-value">2</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Zablokowane</div>
+<div class="stat-value">1</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Oczekujące</div>
+<div class="stat-value">1</div>
+</div>
+</section>
+<section class="state-group" aria-labelledby="heading-needs_review">
+<h2 id="heading-needs_review" class="state-group-title">Do przejrzenia <span class="count-bubble">2</span></h2>
+<div class="cards-container">
+<article class="card"><div class="card-header"><div class="entity-info"><h3 class="company-title">Kestrel Robotics</h3><span class="company-domain">(kestrel.example.invalid)</span><span class="contact-name">&bull; Dr. Aris Thorne</span></div><div class="badges"><span class="badge badge-category">Wiadomość wychodząca</span> <span class="badge badge-review">Do przejrzenia</span></div></div><div class="reason-box"><div class="section-label">Uzasadnienie zadania</div><div class="preserve-text">Engineering team expansion detected in embedded navigation. Tailored pilot intro proposed.</div></div><div class="message-preview"><div class="section-label">Podgląd przygotowanej wiadomości</div><div class="message-headers"><span class="message-header-label">Od:</span><span>founder@example.invalid</span><span class="message-header-label">Do:</span><span>aris.thorne@kestrel.example.invalid</span><span class="message-header-label">Temat:</span><span>Fictional recruitment message for review</span></div><pre class="message-body preserve-text">Hi,
+
+This is a fictional recruitment message prepared for the Indavio preview.
+No real outreach is performed by this example.</pre></div><div class="sources-box"><div class="section-label">Źródła i kontekst</div><div class="source-item"><span class="source-ref">mock://research/kestrel/hiring-signals</span><div class="source-note preserve-text">Three public listings for Senior RTOS Engineers active in past 14 days.</div></div></div><details class="audit-box"><summary>Identyfikatory i wersje audytowe</summary><div class="audit-grid"><span class="audit-label">Task ID:</span><span class="audit-value">00000000-0000-4000-8000-000000000001</span><span class="audit-label">Task Version:</span><span class="audit-value">2</span><span class="audit-label">Message ID:</span><span class="audit-value">00000000-0000-4000-8000-000000000011</span><span class="audit-label">Message Version:</span><span class="audit-value">1</span><span class="audit-label">Digest (SHA-256):</span><span class="audit-value">b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78</span></div></details></article>
+<article class="card"><div class="card-header"><div class="entity-info"><h3 class="company-title">Northwind Thermal</h3><span class="company-domain">(northwind.example.invalid)</span><span class="contact-name">&bull; Elena Rostova</span></div><div class="badges"><span class="badge badge-category">Odpowiedź od kontaktu</span> <span class="badge badge-review">Do przejrzenia</span></div></div><div class="reason-box"><div class="section-label">Uzasadnienie zadania</div><div class="preserve-text">Inbound reply received on Sequence Step D4. Content is ambiguous regarding budget ownership; manual appraisal required.</div></div><div class="message-preview"><div class="section-label">Podgląd przygotowanej wiadomości</div><div class="message-headers"><span class="message-header-label">Od:</span><span>elena@northwind.example.invalid</span><span class="message-header-label">Do:</span><span>founder@example.invalid</span><span class="message-header-label">Temat:</span><span>Fictional recruitment message for review</span></div><pre class="message-body preserve-text">Hi,
+
+This is a fictional recruitment message prepared for the Indavio preview.
+No real outreach is performed by this example.</pre></div><div class="sources-box"><div class="section-label">Źródła i kontekst</div><div class="source-item"><span class="source-ref">mock://inbox/northwind/msg-7721</span><div class="source-note preserve-text">Gmail thread message 7721 matched to active outreach campaign.</div></div></div><details class="audit-box"><summary>Identyfikatory i wersje audytowe</summary><div class="audit-grid"><span class="audit-label">Task ID:</span><span class="audit-value">00000000-0000-4000-8000-000000000002</span><span class="audit-label">Task Version:</span><span class="audit-value">1</span><span class="audit-label">Message ID:</span><span class="audit-value">00000000-0000-4000-8000-000000000022</span><span class="audit-label">Message Version:</span><span class="audit-value">1</span><span class="audit-label">Digest (SHA-256):</span><span class="audit-value">8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4</span></div></details></article>
+</div></section>
+<section class="state-group" aria-labelledby="heading-blocked">
+<h2 id="heading-blocked" class="state-group-title">Zablokowane <span class="count-bubble">1</span></h2>
+<div class="cards-container">
+<article class="card"><div class="card-header"><div class="entity-info"><h3 class="company-title">Vanguard Propulsion</h3><span class="company-domain">(vanguard.example.invalid)</span><span class="contact-name">&bull; Marcus Vance</span></div><div class="badges"><span class="badge badge-category">Wyjątek wysyłki</span> <span class="badge badge-blocked">Zablokowane</span></div></div><div class="block-box"><div class="section-label">Powód blokady</div><div class="preserve-text">Dostawca poczty (Apollo) nie zwrócił jednoznacznego identyfikatora doręczenia przed upływem limitu czasu. Automatyczna ponowna wysyłka jest zablokowana do czasu weryfikacji logów po stronie serwera.</div></div><div class="reason-box"><div class="section-label">Uzasadnienie zadania</div><div class="preserve-text">Apollo dispatch call timed out after 30 seconds. Outbound queue placed on hold to prevent duplicate message dispatch.</div></div><div class="message-preview"><div class="section-label">Podgląd przygotowanej wiadomości</div><div class="message-headers"><span class="message-header-label">Od:</span><span>founder@example.invalid</span><span class="message-header-label">Do:</span><span>m.vance@vanguard.example.invalid</span><span class="message-header-label">Temat:</span><span>Fictional recruitment message for review</span></div><pre class="message-body preserve-text">Hi,
+
+This is a fictional recruitment message prepared for the Indavio preview.
+No real outreach is performed by this example.</pre></div><div class="sources-box"><div class="section-label">Źródła i kontekst</div><div class="source-item"><span class="source-ref">mock://audit/dispatch/vanguard/err-904</span><div class="source-note preserve-text">Gateway timeout HTTP 504 recorded during Apollo batch execution.</div></div></div><details class="audit-box"><summary>Identyfikatory i wersje audytowe</summary><div class="audit-grid"><span class="audit-label">Task ID:</span><span class="audit-value">00000000-0000-4000-8000-000000000003</span><span class="audit-label">Task Version:</span><span class="audit-value">3</span><span class="audit-label">Message ID:</span><span class="audit-value">00000000-0000-4000-8000-000000000033</span><span class="audit-label">Message Version:</span><span class="audit-value">2</span><span class="audit-label">Digest (SHA-256):</span><span class="audit-value">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></div></details></article>
+</div></section>
+<section class="state-group" aria-labelledby="heading-waiting">
+<h2 id="heading-waiting" class="state-group-title">Oczekujące <span class="count-bubble">1</span></h2>
+<div class="cards-container">
+<article class="card"><div class="card-header"><div class="entity-info"><h3 class="company-title unknown-marker">Firma nieznana</h3><span class="company-domain">(stealth-aerodynamics.example.invalid)</span><span class="contact-name unknown-marker">&bull; Kontakt nieznany</span></div><div class="badges"><span class="badge badge-category">Weryfikacja researchu</span> <span class="badge badge-waiting">Oczekujące</span></div></div><div class="reason-box"><div class="section-label">Uzasadnienie zadania</div><div class="preserve-text">Fictional research has not yet verified the company identity or the relevant contact. Missing facts remain unknown.</div></div><div class="sources-box"><div class="section-label">Źródła i kontekst</div><div class="source-item"><span class="source-ref">mock://dns/stealth-aerodynamics/whois</span><div class="source-note preserve-text">Registrar privacy enabled; MX points to Google Workspace.</div></div></div><details class="audit-box"><summary>Identyfikatory i wersje audytowe</summary><div class="audit-grid"><span class="audit-label">Task ID:</span><span class="audit-value">00000000-0000-4000-8000-000000000004</span><span class="audit-label">Task Version:</span><span class="audit-value">1</span></div></details></article>
+</div></section>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "schema_version": "action-center-view-1",
+  "generated_at": "2026-10-28T16:00:00+00:00",
+  "mode": "synthetic",
+  "items": [
+    {
+      "task_id": "00000000-0000-4000-8000-000000000001",
+      "task_version": 2,
+      "category": "message_review",
+      "state": "needs_review",
+      "company_name": "Kestrel Robotics",
+      "company_domain": "kestrel.example.invalid",
+      "contact_name": "Dr. Aris Thorne",
+      "reason": "Engineering team expansion detected in embedded navigation. Tailored pilot intro proposed.",
+      "message": {
+        "message_id": "00000000-0000-4000-8000-000000000011",
+        "version": 1,
+        "digest": "b5d4045c3f466fa91fe2cc6abe79232a1a57cdf104f7a26e716e0a1e2789df78",
+        "sender": "founder@example.invalid",
+        "recipient": "aris.thorne@kestrel.example.invalid",
+        "subject": "Fictional recruitment message for review",
+        "body": "Hi,\n\nThis is a fictional recruitment message prepared for the Indavio preview.\nNo real outreach is performed by this example."
+      },
+      "sources": [
+        {
+          "reference": "mock://research/kestrel/hiring-signals",
+          "note": "Three public listings for Senior RTOS Engineers active in past 14 days."
+        }
+      ],
+      "block_reason": null
+    },
+    {
+      "task_id": "00000000-0000-4000-8000-000000000002",
+      "task_version": 1,
+      "category": "reply_review",
+      "state": "needs_review",
+      "company_name": "Northwind Thermal",
+      "company_domain": "northwind.example.invalid",
+      "contact_name": "Elena Rostova",
+      "reason": "Inbound reply received on Sequence Step D4. Content is ambiguous regarding budget ownership; manual appraisal required.",
+      "message": {
+        "message_id": "00000000-0000-4000-8000-000000000022",
+        "version": 1,
+        "digest": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+        "sender": "elena@northwind.example.invalid",
+        "recipient": "founder@example.invalid",
+        "subject": "Fictional recruitment message for review",
+        "body": "Hi,\n\nThis is a fictional recruitment message prepared for the Indavio preview.\nNo real outreach is performed by this example."
+      },
+      "sources": [
+        {
+          "reference": "mock://inbox/northwind/msg-7721",
+          "note": "Gmail thread message 7721 matched to active outreach campaign."
+        }
+      ],
+      "block_reason": null
+    },
+    {
+      "task_id": "00000000-0000-4000-8000-000000000003",
+      "task_version": 3,
+      "category": "dispatch_exception",
+      "state": "blocked",
+      "company_name": "Vanguard Propulsion",
+      "company_domain": "vanguard.example.invalid",
+      "contact_name": "Marcus Vance",
+      "reason": "Apollo dispatch call timed out after 30 seconds. Outbound queue placed on hold to prevent duplicate message dispatch.",
+      "message": {
+        "message_id": "00000000-0000-4000-8000-000000000033",
+        "version": 2,
+        "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sender": "founder@example.invalid",
+        "recipient": "m.vance@vanguard.example.invalid",
+        "subject": "Fictional recruitment message for review",
+        "body": "Hi,\n\nThis is a fictional recruitment message prepared for the Indavio preview.\nNo real outreach is performed by this example."
+      },
+      "sources": [
+        {
+          "reference": "mock://audit/dispatch/vanguard/err-904",
+          "note": "Gateway timeout HTTP 504 recorded during Apollo batch execution."
+        }
+      ],
+      "block_reason": "Dostawca poczty (Apollo) nie zwrócił jednoznacznego identyfikatora doręczenia przed upływem limitu czasu. Automatyczna ponowna wysyłka jest zablokowana do czasu weryfikacji logów po stronie serwera."
+    },
+    {
+      "task_id": "00000000-0000-4000-8000-000000000004",
+      "task_version": 1,
+      "category": "research_review",
+      "state": "waiting",
+      "company_name": null,
+      "company_domain": "stealth-aerodynamics.example.invalid",
+      "contact_name": null,
+      "reason": "Fictional research has not yet verified the company identity or the relevant contact. Missing facts remain unknown.",
+      "message": null,
+      "sources": [
+        {
+          "reference": "mock://dns/stealth-aerodynamics/whois",
+          "note": "Registrar privacy enabled; MX points to Google Workspace."
+        }
+      ],
+      "block_reason": null
+    }
+  ]
+}

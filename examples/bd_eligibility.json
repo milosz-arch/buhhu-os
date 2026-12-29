@@ -1,0 +1,11 @@
+{
+  "identity": true,
+  "jurisdiction": true,
+  "lawful_route": true,
+  "source": true,
+  "business_relevance": true,
+  "history": true,
+  "sender": true,
+  "language": true,
+  "freshness": true
+}

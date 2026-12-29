@@ -1,0 +1,13 @@
+.venv/
+.local/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+.coverage
+build/
+dist/
+# Local working packages, audits and helper scratch areas (never published)
+output/
+design/
